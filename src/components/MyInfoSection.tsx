@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from "react";
@@ -10,10 +9,6 @@ import { User, Phone, Droplet, Calendar, Plus, Edit2, Trash2, X, ShieldAlert, He
 import { MyInfo } from "@/hooks/use-pill-storage";
 import { SupportedLanguage, uiTranslations } from "@/lib/translations";
 
-/**
- * Professional Medical ID Card Component
- * Redesigned to look like a high-fidelity physical ID badge.
- */
 export function MyInfoSection({ myInfo, onUpdate, lang }: MyInfoSectionProps) {
   const [isEditing, setIsEditing] = useState(false);
   const [formData, setFormData] = useState<MyInfo>(
@@ -94,7 +89,7 @@ export function MyInfoSection({ myInfo, onUpdate, lang }: MyInfoSectionProps) {
                 onChange={(e) => setFormData({ ...formData, familyNumber: e.target.value })} 
                 type="tel"
                 className="rounded-2xl h-12 border-slate-200 focus:ring-primary shadow-sm"
-                placeholder="Primary Emergency Contact"
+                placeholder="Primary Contact"
               />
             </div>
             <div className="space-y-2 sm:col-span-2">
@@ -104,7 +99,7 @@ export function MyInfoSection({ myInfo, onUpdate, lang }: MyInfoSectionProps) {
                 onChange={(e) => setFormData({ ...formData, secondaryNumber: e.target.value })} 
                 type="tel"
                 className="rounded-2xl h-12 border-slate-200 focus:ring-primary shadow-sm"
-                placeholder="Secondary Emergency Contact (Optional)"
+                placeholder="Secondary Contact (Optional)"
               />
             </div>
           </div>
@@ -125,7 +120,7 @@ export function MyInfoSection({ myInfo, onUpdate, lang }: MyInfoSectionProps) {
 
   return (
     <Card className="relative overflow-hidden border-2 border-slate-200 shadow-2xl bg-white rounded-[2.5rem] transition-all hover:shadow-primary/5">
-      {/* Visual Identity Strip - Red, Dark Blue, Dark Green */}
+      {/* Identity Visual Accents */}
       <div className="absolute top-0 left-0 w-full h-3 flex">
         <div className="flex-1 bg-red-600" />
         <div className="flex-1 bg-blue-900" />
@@ -160,7 +155,7 @@ export function MyInfoSection({ myInfo, onUpdate, lang }: MyInfoSectionProps) {
 
       <CardContent className="p-0">
         <div className="grid grid-cols-1 md:grid-cols-2">
-          {/* Identity Pane */}
+          {/* Main User Info */}
           <div className="p-8 border-b-2 md:border-b-0 md:border-r-2 border-slate-50 flex items-center gap-6 bg-white relative">
             <div className="relative shrink-0">
               <div className="w-20 h-20 rounded-3xl bg-blue-50 flex items-center justify-center border-2 border-blue-100 overflow-hidden shadow-inner">
@@ -180,10 +175,9 @@ export function MyInfoSection({ myInfo, onUpdate, lang }: MyInfoSectionProps) {
             <Activity className="absolute bottom-4 right-4 h-16 w-16 text-slate-100/50 pointer-events-none" />
           </div>
 
-          {/* Core Stats Pane */}
+          {/* Stats & Contacts */}
           <div className="flex flex-col">
             <div className="grid grid-cols-2 divide-x-2 divide-slate-50 border-b-2 border-slate-50">
-              {/* Age Slot - Dark Blue */}
               <div className="p-6 flex items-center gap-4 bg-white">
                 <div className="w-10 h-10 rounded-xl bg-blue-900 flex items-center justify-center shadow-lg shadow-blue-900/10">
                   <Calendar size={20} className="text-white" />
@@ -194,7 +188,6 @@ export function MyInfoSection({ myInfo, onUpdate, lang }: MyInfoSectionProps) {
                 </div>
               </div>
 
-              {/* Blood Group Slot - Red */}
               <div className="p-6 flex items-center gap-4 bg-white">
                 <div className="w-10 h-10 rounded-xl bg-red-600 flex items-center justify-center shadow-lg shadow-red-600/10">
                   <Droplet size={20} className="text-white fill-white/20" />
@@ -206,7 +199,6 @@ export function MyInfoSection({ myInfo, onUpdate, lang }: MyInfoSectionProps) {
               </div>
             </div>
 
-            {/* Contacts Pane - Emerald Green */}
             <div className="p-6 bg-white flex flex-col gap-4">
               <div className="flex items-center gap-4">
                 <div className="w-10 h-10 rounded-xl bg-emerald-800 flex items-center justify-center shadow-lg shadow-emerald-800/10">
@@ -233,7 +225,7 @@ export function MyInfoSection({ myInfo, onUpdate, lang }: MyInfoSectionProps) {
           </div>
         </div>
 
-        {/* Official Authentication Strip */}
+        {/* Auth Strip */}
         <div className="bg-slate-50/80 px-8 py-5 flex items-center justify-between border-t-2 border-slate-50">
           <div className="flex gap-3">
             <div className="w-10 h-1.5 bg-red-600 rounded-full" />
@@ -243,7 +235,7 @@ export function MyInfoSection({ myInfo, onUpdate, lang }: MyInfoSectionProps) {
           <div className="flex items-center gap-2">
             <div className="h-6 w-[2px] bg-slate-200" />
             <p className="text-[9px] font-black tracking-[0.5em] uppercase text-slate-400">
-              Ver. 4.0.2 / Encrypted
+              Ver. 5.1.0 / Encrypted
             </p>
           </div>
         </div>

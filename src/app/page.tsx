@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from "react";
@@ -17,10 +16,6 @@ import {
 } from "lucide-react";
 import { useRouter } from "next/navigation";
 
-/**
- * Main Mobile App Container
- * Handles the home screen and navigation to the Medical ID section.
- */
 export default function PillIDMobileApp() {
   const [activeTab, setActiveTab] = useState<"home" | "id">("home");
   const storage = usePillStorage();
@@ -37,7 +32,7 @@ export default function PillIDMobileApp() {
 
   return (
     <div className="flex-1 flex flex-col bg-slate-50 relative overflow-hidden min-h-screen font-sans">
-      {/* Background Animated Graphics - Moving Medical Objects */}
+      {/* Background Animated Graphics */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden opacity-20 z-0">
         <Pill className="absolute top-[10%] left-[5%] h-32 w-32 text-primary animate-float-slow" />
         <FlaskConical className="absolute top-[40%] right-[8%] h-48 w-48 text-secondary animate-float-medium" />

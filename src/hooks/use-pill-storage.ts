@@ -63,6 +63,5 @@ export function usePillStorage() {
     myInfo: localMyInfo,
     updateMyInfo,
     hydrated: isReady,
-    user: null
   };
 }

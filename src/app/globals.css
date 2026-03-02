@@ -56,4 +56,8 @@
   .animate-float-medium {
     animation: float-medium 6s ease-in-out infinite;
   }
+
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
 }

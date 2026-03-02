@@ -1,13 +1,8 @@
-
 "use client";
 
 import { Home, UserCircle, Search } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-/**
- * Mobile Bottom Navigation Bar
- * Optimized for thumb navigation in a mobile app environment.
- */
 export function BottomNav({ activeTab, onTabChange }: BottomNavProps) {
   return (
     <nav className="fixed bottom-0 left-0 right-0 z-50 flex justify-center pointer-events-none pb-safe">
@@ -23,7 +18,6 @@ export function BottomNav({ activeTab, onTabChange }: BottomNavProps) {
           <span className="text-[10px] font-black uppercase tracking-widest">Home</span>
         </button>
         
-        {/* Central Visual Indicator for Search */}
         <div className="w-14 h-14 -mt-14 bg-primary rounded-full flex items-center justify-center shadow-2xl shadow-primary/40 text-white border-4 border-white animate-in zoom-in-0 duration-500">
            <Search size={28} />
         </div>

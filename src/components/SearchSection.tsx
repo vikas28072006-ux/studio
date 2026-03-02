@@ -26,7 +26,8 @@ export function SearchSection({ lang, onSearch }: SearchSectionProps) {
 
   useEffect(() => {
     const fetchSuggestions = async () => {
-      if (query.trim().length < 2) {
+      // Increased minimum character count to 3 to reduce API calls
+      if (query.trim().length < 3) {
         setSuggestions([]);
         return;
       }
@@ -35,13 +36,16 @@ export function SearchSection({ lang, onSearch }: SearchSectionProps) {
         const result = await aiPoweredSearchSuggestions({ query });
         setSuggestions(result.suggestions || []);
       } catch (error) {
-        console.error("Failed to fetch suggestions", error);
+        // Silently fail for suggestions if quota is hit
+        console.error("Failed to fetch suggestions:", error);
+        setSuggestions([]);
       } finally {
         setIsSuggesting(false);
       }
     };
 
-    const timeoutId = setTimeout(fetchSuggestions, 300);
+    // Increased debounce time to 1000ms to be more conservative with API quota
+    const timeoutId = setTimeout(fetchSuggestions, 1000);
     return () => clearTimeout(timeoutId);
   }, [query]);
 
@@ -112,7 +116,13 @@ export function SearchSection({ lang, onSearch }: SearchSectionProps) {
         </div>
       </div>
 
-      {suggestions.length > 0 && (
+      {isSuggesting && (
+        <div className="absolute z-50 w-full bg-white rounded-xl shadow-xl border border-primary/5 mt-1 py-4 flex justify-center">
+           <Loader2 className="h-5 w-5 animate-spin text-primary/50" />
+        </div>
+      )}
+
+      {!isSuggesting && suggestions.length > 0 && (
         <div className="absolute z-50 w-full bg-white rounded-xl shadow-xl border border-primary/5 mt-1 py-2 overflow-hidden animate-in fade-in zoom-in-95 duration-200">
           {suggestions.map((suggestion, idx) => (
             <button

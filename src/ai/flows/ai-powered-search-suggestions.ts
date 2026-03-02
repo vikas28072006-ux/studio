@@ -52,7 +52,13 @@ const aiPoweredSearchSuggestionsFlow = ai.defineFlow(
     outputSchema: AiPoweredSearchSuggestionsOutputSchema,
   },
   async input => {
-    const {output} = await searchSuggestionsPrompt(input);
-    return output!;
+    try {
+      const {output} = await searchSuggestionsPrompt(input);
+      return output!;
+    } catch (error: any) {
+      // Handle quota or other generation errors gracefully by returning empty suggestions
+      console.error("Genkit Search Suggestions Flow Error:", error.message);
+      return { suggestions: [] };
+    }
   }
 );

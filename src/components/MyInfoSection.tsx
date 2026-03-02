@@ -114,32 +114,31 @@ export function MyInfoSection({ myInfo, onUpdate, lang }: MyInfoSectionProps) {
   }
 
   return (
-    <Card className="relative overflow-hidden border-none shadow-2xl bg-gradient-to-br from-primary via-primary/90 to-primary/80 text-white rounded-3xl group">
+    <Card className="relative overflow-hidden border border-primary/10 shadow-xl bg-white rounded-3xl group">
       {/* Design Elements */}
-      <div className="absolute top-0 right-0 p-6 opacity-10">
-        <Activity size={120} className="text-white" />
+      <div className="absolute top-0 right-0 p-6 opacity-[0.03] pointer-events-none">
+        <Activity size={120} className="text-primary" />
       </div>
-      <div className="absolute -bottom-6 -left-6 w-32 h-32 bg-white/10 rounded-full blur-2xl" />
-      <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-white/40 to-transparent" />
+      <div className="absolute -bottom-6 -left-6 w-32 h-32 bg-primary/5 rounded-full blur-2xl pointer-events-none" />
 
-      <CardHeader className="flex flex-row items-center justify-between pb-4 relative z-10 border-b border-white/10">
+      <CardHeader className="flex flex-row items-center justify-between pb-4 relative z-10 border-b border-primary/5 bg-primary/5">
         <div className="flex items-center gap-3">
-          <div className="bg-white/20 p-2.5 rounded-2xl backdrop-blur-md border border-white/20">
-            <Heart className="h-6 w-6 fill-white text-white" />
+          <div className="bg-primary/10 p-2.5 rounded-2xl border border-primary/10">
+            <Heart className="h-6 w-6 fill-primary text-primary" />
           </div>
           <div>
-            <CardTitle className="text-lg font-black tracking-tight uppercase leading-none">
+            <CardTitle className="text-lg font-black tracking-tight uppercase leading-none text-primary">
               Emergency ID
             </CardTitle>
-            <p className="text-[10px] font-bold text-white/70 uppercase tracking-[0.2em] mt-1">
+            <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-[0.2em] mt-1">
               Medical Information
             </p>
           </div>
         </div>
         <Button 
-          variant="ghost" 
+          variant="outline" 
           size="icon" 
-          className="h-10 w-10 rounded-2xl bg-white/10 hover:bg-white/20 text-white border border-white/10 transition-transform active:scale-95" 
+          className="h-10 w-10 rounded-2xl bg-white hover:bg-primary/5 text-primary border-primary/10 shadow-sm transition-transform active:scale-95" 
           onClick={() => setIsEditing(true)}
         >
           <Edit2 className="h-4 w-4" />
@@ -149,18 +148,18 @@ export function MyInfoSection({ myInfo, onUpdate, lang }: MyInfoSectionProps) {
       <CardContent className="p-0 relative z-10">
         <div className="grid grid-cols-1 md:grid-cols-2">
           {/* Identity Section */}
-          <div className="p-6 border-b md:border-b-0 md:border-r border-white/10 flex items-start gap-4">
+          <div className="p-6 border-b md:border-b-0 md:border-r border-primary/5 flex items-start gap-4 bg-white">
             <div className="relative">
-              <div className="w-16 h-16 rounded-2xl bg-white/20 flex items-center justify-center border-2 border-white/30 overflow-hidden backdrop-blur-md">
-                <User size={32} className="text-white" />
+              <div className="w-16 h-16 rounded-2xl bg-primary/5 flex items-center justify-center border-2 border-primary/10 overflow-hidden">
+                <User size={32} className="text-primary/60" />
               </div>
-              <div className="absolute -bottom-1 -right-1 bg-green-400 w-4 h-4 rounded-full border-2 border-primary shadow-sm" />
+              <div className="absolute -bottom-1 -right-1 bg-green-500 w-4 h-4 rounded-full border-2 border-white shadow-sm" />
             </div>
             <div className="space-y-0.5">
-              <p className="text-[10px] font-bold text-white/60 uppercase tracking-widest">{t('name')}</p>
-              <h3 className="text-xl font-bold truncate max-w-[140px] leading-tight">{myInfo?.name}</h3>
+              <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">{t('name')}</p>
+              <h3 className="text-xl font-bold truncate max-w-[140px] leading-tight text-foreground">{myInfo?.name}</h3>
               <div className="flex items-center gap-1.5 mt-1.5">
-                <span className="px-2 py-0.5 bg-green-500/30 text-green-100 rounded-md text-[9px] font-bold uppercase tracking-wider border border-green-400/30">
+                <span className="px-2 py-0.5 bg-green-100 text-green-700 rounded-md text-[9px] font-bold uppercase tracking-wider border border-green-200">
                   Active Profile
                 </span>
               </div>
@@ -168,50 +167,50 @@ export function MyInfoSection({ myInfo, onUpdate, lang }: MyInfoSectionProps) {
           </div>
 
           {/* Details Grid */}
-          <div className="grid grid-cols-3 md:grid-cols-1 divide-x md:divide-x-0 md:divide-y divide-white/10">
-            {/* Age - Blue/Teal Theme */}
-            <div className="p-4 md:px-6 md:py-3 flex md:items-center gap-3 justify-center md:justify-start flex-col md:flex-row bg-blue-400/10">
-              <div className="w-8 h-8 rounded-lg bg-blue-500/20 flex items-center justify-center mx-auto md:mx-0">
-                <Calendar size={16} className="text-blue-200" />
+          <div className="grid grid-cols-3 md:grid-cols-1 divide-x md:divide-x-0 md:divide-y divide-primary/5">
+            {/* Age - Blue Theme */}
+            <div className="p-4 md:px-6 md:py-3 flex md:items-center gap-3 justify-center md:justify-start flex-col md:flex-row bg-blue-50/50">
+              <div className="w-8 h-8 rounded-lg bg-blue-100 flex items-center justify-center mx-auto md:mx-0">
+                <Calendar size={16} className="text-blue-600" />
               </div>
               <div className="text-center md:text-left">
-                <p className="text-[9px] font-bold text-white/50 uppercase tracking-tighter">{t('age')}</p>
-                <p className="font-bold text-sm">{myInfo?.age}</p>
+                <p className="text-[9px] font-bold text-muted-foreground uppercase tracking-tighter">{t('age')}</p>
+                <p className="font-bold text-sm text-foreground">{myInfo?.age}</p>
               </div>
             </div>
 
             {/* Blood Group - Red Theme */}
-            <div className="p-4 md:px-6 md:py-3 flex md:items-center gap-3 justify-center md:justify-start flex-col md:flex-row bg-red-400/20">
-              <div className="w-8 h-8 rounded-lg bg-red-500/40 flex items-center justify-center mx-auto md:mx-0 border border-red-400/30">
-                <Droplet size={16} className="text-white fill-white/80" />
+            <div className="p-4 md:px-6 md:py-3 flex md:items-center gap-3 justify-center md:justify-start flex-col md:flex-row bg-red-50/50">
+              <div className="w-8 h-8 rounded-lg bg-red-100 flex items-center justify-center mx-auto md:mx-0 border border-red-200">
+                <Droplet size={16} className="text-red-600 fill-red-600/20" />
               </div>
               <div className="text-center md:text-left">
-                <p className="text-[9px] font-bold text-white/50 uppercase tracking-tighter">{t('bloodGroup')}</p>
-                <p className="font-bold text-sm text-red-50">{myInfo?.bloodGroup}</p>
+                <p className="text-[9px] font-bold text-muted-foreground uppercase tracking-tighter">{t('bloodGroup')}</p>
+                <p className="font-bold text-sm text-red-700">{myInfo?.bloodGroup}</p>
               </div>
             </div>
 
-            {/* Emergency Contact - Green/Emerald Theme */}
-            <div className="p-4 md:px-6 md:py-3 flex md:items-center gap-3 justify-center md:justify-start flex-col md:flex-row bg-emerald-400/10">
-              <div className="w-8 h-8 rounded-lg bg-emerald-500/20 flex items-center justify-center mx-auto md:mx-0">
-                <Phone size={16} className="text-emerald-200" />
+            {/* Emergency Contact - Green Theme */}
+            <div className="p-4 md:px-6 md:py-3 flex md:items-center gap-3 justify-center md:justify-start flex-col md:flex-row bg-emerald-50/50">
+              <div className="w-8 h-8 rounded-lg bg-emerald-100 flex items-center justify-center mx-auto md:mx-0">
+                <Phone size={16} className="text-emerald-600" />
               </div>
               <div className="text-center md:text-left">
-                <p className="text-[9px] font-bold text-white/50 uppercase tracking-tighter">ICE Contact</p>
-                <p className="font-bold text-sm">{myInfo?.familyNumber}</p>
+                <p className="text-[9px] font-bold text-muted-foreground uppercase tracking-tighter">ICE Contact</p>
+                <p className="font-bold text-sm text-foreground">{myInfo?.familyNumber}</p>
               </div>
             </div>
           </div>
         </div>
 
         {/* Footer Bar */}
-        <div className="bg-black/20 px-6 py-2.5 flex items-center justify-between border-t border-white/5">
+        <div className="bg-muted/30 px-6 py-2.5 flex items-center justify-between border-t border-primary/5">
           <div className="flex gap-1.5">
             {[1,2,3,4,5,6].map(i => (
-              <div key={i} className="w-1 h-3 bg-white/20 rounded-full" />
+              <div key={i} className="w-1 h-3 bg-primary/10 rounded-full" />
             ))}
           </div>
-          <p className="text-[9px] font-bold tracking-[0.3em] uppercase text-white/40 flex items-center gap-2">
+          <p className="text-[9px] font-bold tracking-[0.3em] uppercase text-muted-foreground/40 flex items-center gap-2">
             <ShieldAlert size={10} />
             Digital Health Passport
           </p>

@@ -58,10 +58,12 @@ const medicineExplanationPrompt = ai.definePrompt({
 Language for response: {{{language}}}
 
 Based on the provided medicine name, provide the following details IN THE REQUESTED LANGUAGE:
-1.  **Name of the Pill:** The exact name of the medicine.
-2.  **Why it is Taken / Cause:** Explain the primary purpose of the medicine. Keep it simple and easy to understand for a layperson.
-3.  **How Much Dosage is to be Taken:** Provide the typical adult dosage. If information is unavailable, state "Consult a doctor".
-4.  **At What Time it is Prescribed:** Indicate the general timing (e.g., "Morning", "After food").
+1.  **Name of the Pill**: The exact name of the medicine.
+2.  **Why it is Taken / Cause**: Explain the primary purpose of the medicine. Keep it simple and easy to understand for a layperson.
+3.  **How Much Dosage is to be Taken**: Provide the typical adult dosage. If information is unavailable, state "Consult a doctor".
+4.  **At What Time it is Prescribed**: Indicate the general timing (e.g., "Morning", "After food").
+
+IMPORTANT: You MUST write the content for 'whyTakenCause', 'dosage', and 'prescribedTime' in the target language ({{{language}}}).
 
 Medicine Name: {{{medicineName}}}`,
 });

@@ -12,19 +12,20 @@ import { Card, CardContent } from "@/components/ui/card";
 import { AppLogo } from "@/components/AppLogo";
 import { usePillStorage } from "@/hooks/use-pill-storage";
 import { toast } from "@/hooks/use-toast";
+import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 
 function ResultContent() {
   const searchParams = useSearchParams();
   const router = useRouter();
   const query = searchParams.get("q");
-  const lang = (searchParams.get("l") || "en") as SupportedLanguage;
+  const urlLang = (searchParams.get("l") || "en") as SupportedLanguage;
 
   const storage = usePillStorage();
   const [isLoading, setIsLoading] = useState(true);
   const [data, setData] = useState<AiGeneratedMedicineExplanationOutput | null>(null);
   const [translatedData, setTranslatedData] = useState<any>(null);
 
-  const t = (key: string) => uiTranslations[key][lang] || uiTranslations[key]['en'];
+  const t = (key: string) => uiTranslations[key][urlLang] || uiTranslations[key]['en'];
 
   useEffect(() => {
     async function fetchData() {
@@ -34,11 +35,11 @@ function ResultContent() {
         const rawInfo = await getMedicineExplanation({ medicineName: query });
         setData(rawInfo);
 
-        if (lang !== "en") {
+        if (urlLang !== "en") {
           const combinedText = `Name: ${rawInfo.nameOfPill}\nCause: ${rawInfo.whyTakenCause}\nDosage: ${rawInfo.dosage}\nTime: ${rawInfo.prescribedTime}`;
           const translated = await translateContent({ 
             textToTranslate: combinedText, 
-            targetLanguage: lang 
+            targetLanguage: urlLang 
           });
           
           const lines = translated.translatedText.split("\n");
@@ -48,6 +49,8 @@ function ResultContent() {
             dosage: lines[2]?.split(": ")[1] || rawInfo.dosage,
             time: lines[3]?.split(": ")[1] || rawInfo.prescribedTime,
           });
+        } else {
+          setTranslatedData(null);
         }
       } catch (error) {
         console.error("Failed to fetch info", error);
@@ -56,7 +59,7 @@ function ResultContent() {
       }
     }
     fetchData();
-  }, [query, lang]);
+  }, [query, urlLang]);
 
   const isSaved = data ? storage.cabinet.some((item: any) => item.name === data.nameOfPill) : false;
 
@@ -75,6 +78,14 @@ function ResultContent() {
       storage.addToCabinet(data);
       toast({ title: "Saved to Cabinet", description: "You can access this from your home screen." });
     }
+  };
+
+  const handleLanguageChange = (newLang: SupportedLanguage) => {
+    storage.changeLang(newLang);
+    // Refresh the page with the new language to trigger translation
+    const params = new URLSearchParams(searchParams.toString());
+    params.set("l", newLang);
+    router.replace(`/result?${params.toString()}`);
   };
 
   if (isLoading) {
@@ -96,18 +107,27 @@ function ResultContent() {
   return (
     <div className="min-h-screen flex flex-col bg-white">
       <header className="p-4 flex items-center justify-between border-b sticky top-0 bg-white z-10">
-        <Button variant="ghost" size="icon" onClick={() => router.back()} className="text-primary">
-          <ChevronLeft className="h-6 w-6" />
-        </Button>
-        <AppLogo iconSize={24} textSize="text-xl" className="flex-row" />
-        <Button 
-          variant="ghost" 
-          size="icon" 
-          className={isSaved ? "text-accent" : "text-muted-foreground"} 
-          onClick={handleToggleCabinet}
-        >
-          {isSaved ? <BookmarkCheck className="h-6 w-6" /> : <Bookmark className="h-6 w-6" />}
-        </Button>
+        <div className="flex items-center gap-2">
+          <Button variant="ghost" size="icon" onClick={() => router.back()} className="text-primary">
+            <ChevronLeft className="h-6 w-6" />
+          </Button>
+          <AppLogo iconSize={24} textSize="text-xl" className="flex-row hidden sm:flex" />
+        </div>
+        
+        <div className="flex items-center gap-2">
+          <LanguageSwitcher 
+            currentLang={urlLang} 
+            onLanguageChange={handleLanguageChange} 
+          />
+          <Button 
+            variant="ghost" 
+            size="icon" 
+            className={isSaved ? "text-accent" : "text-muted-foreground"} 
+            onClick={handleToggleCabinet}
+          >
+            {isSaved ? <BookmarkCheck className="h-6 w-6" /> : <Bookmark className="h-6 w-6" />}
+          </Button>
+        </div>
       </header>
 
       <main className="flex-1 p-6 space-y-6 max-w-2xl mx-auto w-full animate-in fade-in slide-in-from-bottom-4 duration-500">

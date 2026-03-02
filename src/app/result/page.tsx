@@ -1,14 +1,17 @@
+
 "use client";
 
 import { useEffect, useState, Suspense } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
-import { getMedicineExplanation, AiGeneratedMedicineExplanationOutput } from "@/ai/generated-medicine-explanations";
+import { getMedicineExplanation, AiGeneratedMedicineExplanationOutput } from "@/ai/flows/ai-generated-medicine-explanations";
 import { translateContent } from "@/ai/flows/dynamic-multi-language-translation";
 import { SupportedLanguage, uiTranslations } from "@/lib/translations";
 import { Button } from "@/components/ui/button";
-import { ChevronLeft, Pill, Activity, Ruler, Clock, Loader2, AlertCircle } from "lucide-react";
+import { ChevronLeft, Pill, Activity, Ruler, Clock, Loader2, AlertCircle, Bookmark, BookmarkCheck } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { AppLogo } from "@/components/AppLogo";
+import { usePillStorage } from "@/hooks/use-pill-storage";
+import { toast } from "@/hooks/use-toast";
 
 function ResultContent() {
   const searchParams = useSearchParams();
@@ -16,6 +19,7 @@ function ResultContent() {
   const query = searchParams.get("q");
   const lang = (searchParams.get("l") || "en") as SupportedLanguage;
 
+  const storage = usePillStorage();
   const [isLoading, setIsLoading] = useState(true);
   const [data, setData] = useState<AiGeneratedMedicineExplanationOutput | null>(null);
   const [translatedData, setTranslatedData] = useState<any>(null);
@@ -54,6 +58,25 @@ function ResultContent() {
     fetchData();
   }, [query, lang]);
 
+  const isSaved = data ? storage.cabinet.some((item: any) => item.name === data.nameOfPill) : false;
+
+  const handleToggleCabinet = () => {
+    if (!storage.user) {
+      toast({
+        title: "Login Required",
+        description: "Please sign in to save medicines to your cabinet.",
+      });
+      return;
+    }
+    if (isSaved) {
+      storage.removeFromCabinet(data!.nameOfPill);
+      toast({ title: "Removed from Cabinet" });
+    } else {
+      storage.addToCabinet(data);
+      toast({ title: "Saved to Cabinet", description: "You can access this from your home screen." });
+    }
+  };
+
   if (isLoading) {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center p-8 bg-background">
@@ -77,7 +100,14 @@ function ResultContent() {
           <ChevronLeft className="h-6 w-6" />
         </Button>
         <AppLogo iconSize={24} textSize="text-xl" className="flex-row" />
-        <div className="w-10" />
+        <Button 
+          variant="ghost" 
+          size="icon" 
+          className={isSaved ? "text-accent" : "text-muted-foreground"} 
+          onClick={handleToggleCabinet}
+        >
+          {isSaved ? <BookmarkCheck className="h-6 w-6" /> : <Bookmark className="h-6 w-6" />}
+        </Button>
       </header>
 
       <main className="flex-1 p-6 space-y-6 max-w-2xl mx-auto w-full animate-in fade-in slide-in-from-bottom-4 duration-500">

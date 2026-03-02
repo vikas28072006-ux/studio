@@ -1,0 +1,56 @@
+
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Stores user's emergency contact details and personal medical info.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "age": { "type": "string" },
+        "bloodGroup": { "type": "string" },
+        "familyNumber": { "type": "string" },
+        "lang": { "type": "string", "description": "User's preferred UI language" }
+      },
+      "required": ["name"]
+    },
+    "SearchHistory": {
+      "title": "Search History",
+      "description": "Records of previous medicine searches.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "timestamp": { "type": "number" }
+      }
+    },
+    "MedicineCabinet": {
+      "title": "Medicine Cabinet",
+      "description": "Medicines saved by the user for frequent reference.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "addedAt": { "type": "number" },
+        "cause": { "type": "string" },
+        "dosage": { "type": "string" },
+        "timing": { "type": "string" }
+      }
+    }
+  },
+  "auth": {
+    "providers": ["google.com", "password"]
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "User's profile and emergency info."
+    },
+    "/users/{userId}/history/{historyId}": {
+      "schema": "SearchHistory",
+      "description": "User's search history entries."
+    },
+    "/users/{userId}/cabinet/{medicineId}": {
+      "schema": "MedicineCabinet",
+      "description": "User's saved medicines."
+    }
+  }
+}

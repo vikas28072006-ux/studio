@@ -75,10 +75,17 @@ const aiGeneratedMedicineExplanationFlow = ai.defineFlow(
     outputSchema: AiGeneratedMedicineExplanationOutputSchema,
   },
   async input => {
-    const {output} = await medicineExplanationPrompt(input);
-    if (!output) {
-      throw new Error('Failed to generate medicine explanation.');
+    try {
+      const {output} = await medicineExplanationPrompt(input);
+      if (!output) {
+        throw new Error('Failed to generate medicine explanation.');
+      }
+      return output;
+    } catch (error: any) {
+      if (error.message?.includes('429') || error.message?.includes('quota')) {
+        throw new Error('QUOTA_EXCEEDED');
+      }
+      throw error;
     }
-    return output;
   }
 );

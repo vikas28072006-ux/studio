@@ -37,13 +37,21 @@ function ResultContent() {
         });
         
         setData(result);
-      } catch (error) {
+      } catch (error: any) {
         console.error("Failed to fetch info", error);
-        toast({
-          variant: "destructive",
-          title: "Error",
-          description: "Could not retrieve medicine information. Please try again."
-        });
+        if (error.message === 'QUOTA_EXCEEDED') {
+          toast({
+            variant: "destructive",
+            title: "System Busy",
+            description: "AI search quota reached. Please wait a minute and try again."
+          });
+        } else {
+          toast({
+            variant: "destructive",
+            title: "Error",
+            description: "Could not retrieve medicine information. Please try again."
+          });
+        }
       } finally {
         setIsLoading(false);
       }

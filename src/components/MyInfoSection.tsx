@@ -8,7 +8,6 @@ import { Label } from "@/components/ui/label";
 import { User, Phone, Droplet, Calendar, Plus, Edit2, Trash2, X, ShieldAlert, Heart, Activity } from "lucide-react";
 import { MyInfo } from "@/hooks/use-pill-storage";
 import { SupportedLanguage, uiTranslations } from "@/lib/translations";
-import { cn } from "@/lib/utils";
 
 interface MyInfoSectionProps {
   myInfo: MyInfo | null;
@@ -115,7 +114,7 @@ export function MyInfoSection({ myInfo, onUpdate, lang }: MyInfoSectionProps) {
 
   return (
     <Card className="relative overflow-hidden border-2 border-slate-200 shadow-2xl bg-white rounded-3xl group">
-      {/* Top Professional Accent Bar */}
+      {/* Top Multi-Color Detailing Bar */}
       <div className="absolute top-0 left-0 w-full h-2 flex">
         <div className="flex-1 bg-red-600" />
         <div className="flex-1 bg-blue-900" />
@@ -149,7 +148,7 @@ export function MyInfoSection({ myInfo, onUpdate, lang }: MyInfoSectionProps) {
 
       <CardContent className="p-0 relative z-10">
         <div className="grid grid-cols-1 md:grid-cols-2">
-          {/* Identity Section */}
+          {/* Left Column: Photo & Name (Physical ID Structure) */}
           <div className="p-6 border-b-2 md:border-b-0 md:border-r-2 border-slate-100 flex items-start gap-4 bg-white relative">
             <div className="relative">
               <div className="w-16 h-16 rounded-2xl bg-blue-50 flex items-center justify-center border-2 border-blue-100 overflow-hidden shadow-inner">
@@ -166,13 +165,13 @@ export function MyInfoSection({ myInfo, onUpdate, lang }: MyInfoSectionProps) {
                 </span>
               </div>
             </div>
-            {/* Watermark */}
+            {/* Subtle Activity Watermark */}
             <Activity className="absolute bottom-2 right-2 h-12 w-12 text-slate-50 pointer-events-none" />
           </div>
 
-          {/* Details Grid */}
+          {/* Right Column: Medical Data Grid */}
           <div className="grid grid-cols-3 md:grid-cols-1 divide-x-2 md:divide-x-0 md:divide-y-2 divide-slate-100">
-            {/* Age - Dark Blue Theme */}
+            {/* Age - Dark Blue Detailing */}
             <div className="p-4 md:px-6 md:py-3 flex md:items-center gap-3 justify-center md:justify-start flex-col md:flex-row bg-white hover:bg-blue-50/30 transition-colors">
               <div className="w-8 h-8 rounded-lg bg-blue-900 flex items-center justify-center mx-auto md:mx-0 shadow-sm">
                 <Calendar size={16} className="text-white" />
@@ -183,7 +182,7 @@ export function MyInfoSection({ myInfo, onUpdate, lang }: MyInfoSectionProps) {
               </div>
             </div>
 
-            {/* Blood Group - Deep Red Theme */}
+            {/* Blood Group - Deep Red Detailing */}
             <div className="p-4 md:px-6 md:py-3 flex md:items-center gap-3 justify-center md:justify-start flex-col md:flex-row bg-white hover:bg-red-50/30 transition-colors">
               <div className="w-8 h-8 rounded-lg bg-red-600 flex items-center justify-center mx-auto md:mx-0 shadow-sm border border-red-700">
                 <Droplet size={16} className="text-white fill-white/20" />
@@ -194,7 +193,7 @@ export function MyInfoSection({ myInfo, onUpdate, lang }: MyInfoSectionProps) {
               </div>
             </div>
 
-            {/* Emergency Contact - Dark Green Theme */}
+            {/* Emergency Contact - Dark Green Detailing */}
             <div className="p-4 md:px-6 md:py-3 flex md:items-center gap-3 justify-center md:justify-start flex-col md:flex-row bg-white hover:bg-emerald-50/30 transition-colors">
               <div className="w-8 h-8 rounded-lg bg-emerald-800 flex items-center justify-center mx-auto md:mx-0 shadow-sm">
                 <Phone size={16} className="text-white" />
@@ -207,7 +206,7 @@ export function MyInfoSection({ myInfo, onUpdate, lang }: MyInfoSectionProps) {
           </div>
         </div>
 
-        {/* Footer Detail Bar */}
+        {/* Footer Accent Bar */}
         <div className="bg-slate-50 px-6 py-3 flex items-center justify-between border-t-2 border-slate-100">
           <div className="flex gap-2">
             <div className="w-8 h-1 bg-red-600 rounded-full" />

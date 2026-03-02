@@ -9,7 +9,7 @@ import { MyInfoSection } from "@/components/MyInfoSection";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { usePillStorage } from "@/hooks/use-pill-storage";
 import { uiTranslations } from "@/lib/translations";
-import { ArrowRight, Clock, Trash2, ChevronRight, LogIn, Bookmark, User as UserIcon } from "lucide-react";
+import { ArrowRight, Clock, Trash2, ChevronRight, LogIn, User as UserIcon } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { useAuth } from "@/firebase";
@@ -113,29 +113,6 @@ export default function PillIDApp() {
         <section className="space-y-4">
           <SearchSection lang={storage.lang} onSearch={handleSearch} />
         </section>
-
-        {/* Medicine Cabinet */}
-        {storage.user && storage.cabinet.length > 0 && (
-          <section className="space-y-4">
-            <h2 className="text-lg font-bold text-muted-foreground flex items-center gap-2">
-              <Bookmark className="h-5 w-5 text-accent" /> {t('medicineCabinet')}
-            </h2>
-            <div className="flex gap-4 overflow-x-auto pb-4 scrollbar-hide">
-              {storage.cabinet.map((item: any) => (
-                <div 
-                  key={item.name}
-                  onClick={() => handleSearch(item.name)}
-                  className="min-w-[140px] bg-white p-4 rounded-2xl shadow-sm border border-primary/5 cursor-pointer hover:border-primary/20 transition-all flex flex-col items-center text-center space-y-2"
-                >
-                  <div className="bg-primary/5 p-3 rounded-full">
-                    <Bookmark className="h-5 w-5 text-primary" />
-                  </div>
-                  <span className="font-bold text-sm line-clamp-1">{item.name}</span>
-                </div>
-              ))}
-            </div>
-          </section>
-        )}
 
         <section className="space-y-4">
           <h2 className="text-lg font-bold text-muted-foreground flex items-center gap-2">

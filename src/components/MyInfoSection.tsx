@@ -10,12 +10,10 @@ import { User, Phone, Droplet, Calendar, Plus, Edit2, Trash2, X, ShieldAlert, He
 import { MyInfo } from "@/hooks/use-pill-storage";
 import { SupportedLanguage, uiTranslations } from "@/lib/translations";
 
-interface MyInfoSectionProps {
-  myInfo: MyInfo | null;
-  onUpdate: (info: MyInfo | null) => void;
-  lang: SupportedLanguage;
-}
-
+/**
+ * Professional Medical ID Card Component
+ * Designed to look like a physical ID card (Pan Card style) with medical detailing.
+ */
 export function MyInfoSection({ myInfo, onUpdate, lang }: MyInfoSectionProps) {
   const [isEditing, setIsEditing] = useState(false);
   const [formData, setFormData] = useState<MyInfo>(
@@ -252,4 +250,10 @@ export function MyInfoSection({ myInfo, onUpdate, lang }: MyInfoSectionProps) {
       </CardContent>
     </Card>
   );
+}
+
+interface MyInfoSectionProps {
+  myInfo: MyInfo | null;
+  onUpdate: (info: MyInfo | null) => void;
+  lang: SupportedLanguage;
 }

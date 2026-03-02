@@ -17,6 +17,10 @@ import {
 } from "lucide-react";
 import { useRouter } from "next/navigation";
 
+/**
+ * Main Mobile App Container
+ * Handles the home screen and navigation to the Medical ID section.
+ */
 export default function PillIDMobileApp() {
   const [activeTab, setActiveTab] = useState<"home" | "id">("home");
   const storage = usePillStorage();

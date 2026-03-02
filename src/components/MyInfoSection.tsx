@@ -121,7 +121,7 @@ export function MyInfoSection({ myInfo, onUpdate, lang }: MyInfoSectionProps) {
 
   return (
     <Card className="relative overflow-hidden border-2 border-slate-200 shadow-2xl bg-white rounded-[2.5rem] transition-all hover:shadow-primary/5">
-      {/* Identity Visual Accents */}
+      {/* Identity Visual Accents - High Fidelity Header */}
       <div className="absolute top-0 left-0 w-full h-3 flex">
         <div className="flex-1 bg-red-600" />
         <div className="flex-1 bg-blue-900" />

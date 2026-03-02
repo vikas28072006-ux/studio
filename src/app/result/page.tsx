@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState, Suspense } from "react";
@@ -36,18 +35,25 @@ function ResultContent() {
         setData(rawInfo);
 
         if (urlLang !== "en") {
-          const combinedText = `Name: ${rawInfo.nameOfPill}\nCause: ${rawInfo.whyTakenCause}\nDosage: ${rawInfo.dosage}\nTime: ${rawInfo.prescribedTime}`;
+          // Using unique delimiters to prevent split issues with translated punctuation
+          const combinedText = `NAME_START${rawInfo.nameOfPill}NAME_END\nCAUSE_START${rawInfo.whyTakenCause}CAUSE_END\nDOSAGE_START${rawInfo.dosage}DOSAGE_END\nTIME_START${rawInfo.prescribedTime}TIME_END`;
+          
           const translated = await translateContent({ 
             textToTranslate: combinedText, 
             targetLanguage: urlLang 
           });
           
-          const lines = translated.translatedText.split("\n");
+          const extract = (start: string, end: string, fallback: string) => {
+            const regex = new RegExp(`${start}(.*?)${end}`, 's');
+            const match = translated.translatedText.match(regex);
+            return match ? match[1].trim() : fallback;
+          };
+
           setTranslatedData({
-            name: lines[0]?.split(": ")[1] || rawInfo.nameOfPill,
-            cause: lines[1]?.split(": ")[1] || rawInfo.whyTakenCause,
-            dosage: lines[2]?.split(": ")[1] || rawInfo.dosage,
-            time: lines[3]?.split(": ")[1] || rawInfo.prescribedTime,
+            name: extract('NAME_START', 'NAME_END', rawInfo.nameOfPill),
+            cause: extract('CAUSE_START', 'CAUSE_END', rawInfo.whyTakenCause),
+            dosage: extract('DOSAGE_START', 'DOSAGE_END', rawInfo.dosage),
+            time: extract('TIME_START', 'TIME_END', rawInfo.prescribedTime),
           });
         } else {
           setTranslatedData(null);
@@ -66,23 +72,22 @@ function ResultContent() {
   const handleToggleCabinet = () => {
     if (!storage.user) {
       toast({
-        title: "Login Required",
-        description: "Please sign in to save medicines to your cabinet.",
+        title: t('loginRequired'),
+        description: t('loginRequiredDesc'),
       });
       return;
     }
     if (isSaved) {
       storage.removeFromCabinet(data!.nameOfPill);
-      toast({ title: "Removed from Cabinet" });
+      toast({ title: t('removedFromCabinet') });
     } else {
       storage.addToCabinet(data);
-      toast({ title: "Saved to Cabinet", description: "You can access this from your home screen." });
+      toast({ title: t('savedToCabinet') });
     }
   };
 
   const handleLanguageChange = (newLang: SupportedLanguage) => {
     storage.changeLang(newLang);
-    // Refresh the page with the new language to trigger translation
     const params = new URLSearchParams(searchParams.toString());
     params.set("l", newLang);
     router.replace(`/result?${params.toString()}`);
@@ -185,7 +190,7 @@ function ResultCard({ icon, label, value }: { icon: React.ReactNode, label: stri
 
 export default function ResultPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen flex items-center justify-center"><Loader2 className="animate-spin" /></div>}>
+    <Suspense fallback={<div className="min-h-screen flex items-center justify-center"><Loader2 className="animate-spin text-primary" /></div>}>
       <ResultContent />
     </Suspense>
   );

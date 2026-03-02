@@ -118,7 +118,7 @@ export default function PillIDApp() {
         {storage.user && storage.cabinet.length > 0 && (
           <section className="space-y-4">
             <h2 className="text-lg font-bold text-muted-foreground flex items-center gap-2">
-              <Bookmark className="h-5 w-5 text-accent" /> Medicine Cabinet
+              <Bookmark className="h-5 w-5 text-accent" /> {t('medicineCabinet')}
             </h2>
             <div className="flex gap-4 overflow-x-auto pb-4 scrollbar-hide">
               {storage.cabinet.map((item: any) => (

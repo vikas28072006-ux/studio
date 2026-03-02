@@ -8,17 +8,13 @@ import { MyInfoSection } from "@/components/MyInfoSection";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { usePillStorage } from "@/hooks/use-pill-storage";
 import { uiTranslations } from "@/lib/translations";
-import { ArrowRight, LogIn, User as UserIcon, Pill, FlaskConical, Droplet } from "lucide-react";
+import { ArrowRight, Pill, FlaskConical, Droplet } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useAuth } from "@/firebase";
-import { signOut, GoogleAuthProvider, signInWithPopup } from "firebase/auth";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
 export default function PillIDApp() {
   const [view, setView] = useState<"splash" | "home">("splash");
   const storage = usePillStorage();
   const router = useRouter();
-  const auth = useAuth();
 
   if (!storage.hydrated) return null;
 
@@ -29,18 +25,7 @@ export default function PillIDApp() {
     router.push(`/result?q=${encodeURIComponent(name)}&l=${storage.lang}`);
   };
 
-  const handleLogin = async () => {
-    const provider = new GoogleAuthProvider();
-    try {
-      await signInWithPopup(auth, provider);
-    } catch (error) {
-      console.error("Login failed", error);
-    }
-  };
-
-  const handleLogout = () => signOut(auth);
-
-  if (view === "splash" && !storage.user) {
+  if (view === "splash") {
     return (
       <div className="min-h-screen flex flex-col items-center justify-between p-8 bg-gradient-to-b from-white to-[#ECF1F4] animate-in fade-in duration-700 relative overflow-hidden">
         {/* Floating Background Elements */}
@@ -68,14 +53,6 @@ export default function PillIDApp() {
             {t('enter')}
             <ArrowRight className="ml-2 h-6 w-6" />
           </Button>
-          <Button 
-            variant="outline" 
-            onClick={handleLogin}
-            className="w-full h-12 rounded-xl border-primary/20 text-primary font-semibold bg-white/50 backdrop-blur-sm"
-          >
-            <LogIn className="mr-2 h-5 w-5" />
-            Sign in with Google
-          </Button>
         </div>
       </div>
     );
@@ -92,16 +69,6 @@ export default function PillIDApp() {
             currentLang={storage.lang} 
             onLanguageChange={storage.changeLang} 
           />
-          {storage.user ? (
-            <Avatar className="h-8 w-8 border-2 border-primary/10 cursor-pointer" onClick={handleLogout}>
-              <AvatarImage src={storage.user.photoURL || ""} />
-              <AvatarFallback><UserIcon className="h-4 w-4" /></AvatarFallback>
-            </Avatar>
-          ) : (
-            <Button variant="ghost" size="icon" onClick={handleLogin}>
-              <LogIn className="h-5 w-5 text-primary" />
-            </Button>
-          )}
         </div>
       </header>
 

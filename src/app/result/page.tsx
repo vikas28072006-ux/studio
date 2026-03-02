@@ -5,7 +5,7 @@ import { useSearchParams, useRouter } from "next/navigation";
 import { getMedicineExplanation, AiGeneratedMedicineExplanationOutput } from "@/ai/flows/ai-generated-medicine-explanations";
 import { SupportedLanguage, uiTranslations, languages } from "@/lib/translations";
 import { Button } from "@/components/ui/button";
-import { ChevronLeft, Pill, Activity, Ruler, Clock, Loader2, AlertCircle, Bookmark, BookmarkCheck } from "lucide-react";
+import { ChevronLeft, Pill, Activity, Ruler, Clock, Loader2, AlertCircle } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { AppLogo } from "@/components/AppLogo";
 import { usePillStorage } from "@/hooks/use-pill-storage";
@@ -29,7 +29,6 @@ function ResultContent() {
       if (!query) return;
       setIsLoading(true);
       try {
-        // Get the full language name for the AI prompt
         const langName = languages.find(l => l.code === urlLang)?.name || "English";
         
         const result = await getMedicineExplanation({ 
@@ -51,25 +50,6 @@ function ResultContent() {
     }
     fetchData();
   }, [query, urlLang]);
-
-  const isSaved = data ? storage.cabinet.some((item: any) => item.name === data.nameOfPill) : false;
-
-  const handleToggleCabinet = () => {
-    if (!storage.user) {
-      toast({
-        title: t('loginRequired'),
-        description: t('loginRequiredDesc'),
-      });
-      return;
-    }
-    if (isSaved) {
-      storage.removeFromCabinet(data!.nameOfPill);
-      toast({ title: t('removedFromCabinet') });
-    } else {
-      storage.addToCabinet(data);
-      toast({ title: t('savedToCabinet') });
-    }
-  };
 
   const handleLanguageChange = (newLang: SupportedLanguage) => {
     storage.changeLang(newLang);
@@ -102,14 +82,6 @@ function ResultContent() {
             currentLang={urlLang} 
             onLanguageChange={handleLanguageChange} 
           />
-          <Button 
-            variant="ghost" 
-            size="icon" 
-            className={isSaved ? "text-accent" : "text-muted-foreground"} 
-            onClick={handleToggleCabinet}
-          >
-            {isSaved ? <BookmarkCheck className="h-6 w-6" /> : <Bookmark className="h-6 w-6" />}
-          </Button>
         </div>
       </header>
 

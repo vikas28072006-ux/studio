@@ -36,3 +36,24 @@
     font-family: 'Inter', 'Noto Sans Indic', system-ui, -apple-system, sans-serif;
   }
 }
+
+@layer utilities {
+  @keyframes float-slow {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    33% { transform: translate(15px, -25px) rotate(5deg); }
+    66% { transform: translate(-10px, -15px) rotate(-5deg); }
+  }
+
+  @keyframes float-medium {
+    0%, 100% { transform: translate(0, 0) rotate(45deg); }
+    50% { transform: translate(-20px, -35px) rotate(60deg); }
+  }
+
+  .animate-float-slow {
+    animation: float-slow 9s ease-in-out infinite;
+  }
+
+  .animate-float-medium {
+    animation: float-medium 6s ease-in-out infinite;
+  }
+}

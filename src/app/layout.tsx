@@ -1,3 +1,4 @@
+
 import type { Metadata, Viewport } from 'next';
 import './globals.css';
 import { FirebaseClientProvider } from '@/firebase/client-provider';
@@ -6,22 +7,36 @@ import { Toaster } from '@/components/ui/toaster';
 export const metadata: Metadata = {
   title: 'Pill ID - Smart Medicine Assistant',
   description: 'Identify medicines and understand your prescriptions easily.',
+  manifest: '/manifest.json',
   appleWebApp: {
     capable: true,
-    statusBarStyle: 'default',
+    statusBarStyle: 'black-translucent',
     title: 'Pill ID',
+    startupImage: [
+      'https://picsum.photos/seed/splash/1170/2532'
+    ],
   },
   formatDetection: {
-    telephone: false,
+    telephone: true,
   },
+  other: {
+    'mobile-web-app-capable': 'yes',
+    'apple-mobile-web-app-capable': 'yes',
+    'application-name': 'Pill ID',
+    'apple-mobile-web-app-title': 'Pill ID',
+    'msapplication-navbutton-color': '#3b82f6',
+    'apple-mobile-web-app-status-bar-style': 'black-translucent',
+    'msapplication-starturl': '/',
+  }
 };
 
 export const viewport: Viewport = {
-  themeColor: '#ffffff',
+  themeColor: '#3b82f6',
   width: 'device-width',
   initialScale: 1,
   maximumScale: 1,
   userScalable: false,
+  viewportFit: 'cover',
 };
 
 export default function RootLayout({

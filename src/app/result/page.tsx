@@ -5,7 +5,7 @@ import { useSearchParams, useRouter } from "next/navigation";
 import { getMedicineExplanation, AiGeneratedMedicineExplanationOutput } from "@/ai/flows/ai-generated-medicine-explanations";
 import { SupportedLanguage, uiTranslations, languages } from "@/lib/translations";
 import { Button } from "@/components/ui/button";
-import { ChevronLeft, Pill, Activity, Ruler, Clock, Loader2, AlertCircle } from "lucide-react";
+import { ChevronLeft, Pill, Activity, Ruler, Clock, Loader2, AlertCircle, FlaskConical, Droplet, Stethoscope } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { AppLogo } from "@/components/AppLogo";
 import { usePillStorage } from "@/hooks/use-pill-storage";
@@ -68,9 +68,33 @@ function ResultContent() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center p-8 bg-background">
-        <Loader2 className="h-12 w-12 text-primary animate-spin mb-4" />
-        <p className="text-muted-foreground animate-pulse text-lg">{t('searchPlaceholder')}...</p>
+      <div className="min-h-screen flex flex-col items-center justify-center p-8 bg-gradient-to-b from-white to-[#ECF1F4] relative overflow-hidden">
+        {/* Animated Background Elements for Loading */}
+        <div className="absolute inset-0 pointer-events-none opacity-10">
+          <Pill className="absolute top-[20%] left-[15%] h-12 w-12 text-primary animate-float-slow" />
+          <FlaskConical className="absolute top-[30%] right-[20%] h-16 w-16 text-secondary animate-float-medium" />
+          <Droplet className="absolute bottom-[25%] left-[20%] h-10 w-10 text-primary animate-float-medium" />
+          <Stethoscope className="absolute bottom-[30%] right-[15%] h-14 w-14 text-secondary animate-float-slow" />
+          <Pill className="absolute top-[50%] left-[45%] h-8 w-8 text-primary/40 animate-float-slow rotate-45" />
+        </div>
+
+        <div className="relative z-10 flex flex-col items-center space-y-6">
+          <div className="relative">
+            <Loader2 className="h-16 w-16 text-primary animate-spin" />
+            <div className="absolute inset-0 flex items-center justify-center">
+              <Pill className="h-6 w-6 text-primary/50" />
+            </div>
+          </div>
+          
+          <div className="text-center space-y-2">
+            <h2 className="text-2xl font-bold text-primary animate-pulse">
+              {t('searchPlaceholder').replace('...', '')}
+            </h2>
+            <p className="text-muted-foreground max-w-[200px] mx-auto text-sm italic">
+              AI is analyzing medical data for "{query}"...
+            </p>
+          </div>
+        </div>
       </div>
     );
   }

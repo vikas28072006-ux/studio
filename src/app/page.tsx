@@ -1,7 +1,7 @@
+
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
 import { AppLogo } from "@/components/AppLogo";
 import { Button } from "@/components/ui/button";
 import { SearchSection } from "@/components/SearchSection";
@@ -9,9 +9,8 @@ import { MyInfoSection } from "@/components/MyInfoSection";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { usePillStorage } from "@/hooks/use-pill-storage";
 import { uiTranslations } from "@/lib/translations";
-import { ArrowRight, Clock, Trash2, ChevronRight, LogIn, User as UserIcon } from "lucide-react";
+import { ArrowRight, LogIn, User as UserIcon } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { useAuth } from "@/firebase";
 import { signOut, GoogleAuthProvider, signInWithPopup } from "firebase/auth";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -25,7 +24,6 @@ export default function PillIDApp() {
   if (!storage.hydrated) return null;
 
   const t = (key: string) => uiTranslations[key][storage.lang] || uiTranslations[key]['en'];
-  const welcomeImg = PlaceHolderImages.find(img => img.id === 'welcome-graphic');
 
   const handleSearch = (name: string) => {
     storage.addHistory(name);
@@ -47,18 +45,8 @@ export default function PillIDApp() {
     return (
       <div className="min-h-screen flex flex-col items-center justify-between p-8 bg-gradient-to-b from-white to-[#ECF1F4] animate-in fade-in duration-700">
         <div className="flex-1 flex flex-col items-center justify-center space-y-12 w-full max-w-md">
-          <AppLogo className="animate-in slide-in-from-top-4 duration-1000" iconSize={60} textSize="text-5xl" />
+          <AppLogo className="animate-in slide-in-from-top-4 duration-1000" iconSize={80} textSize="text-6xl" />
           
-          <div className="relative w-full aspect-square max-w-[300px] overflow-hidden rounded-3xl shadow-2xl animate-in zoom-in-95 duration-1000 delay-300">
-            <Image
-              src={welcomeImg?.imageUrl || "https://picsum.photos/seed/welcome/600/600"}
-              alt="Medical Graphic"
-              fill
-              className="object-cover"
-              data-ai-hint="pills medicines syrups"
-            />
-          </div>
-
           <p className="text-center text-xl text-muted-foreground font-medium max-w-[260px] animate-in fade-in duration-1000 delay-500">
             {t('tagline')}
           </p>
@@ -124,46 +112,6 @@ export default function PillIDApp() {
             lang={storage.lang} 
           />
         </section>
-
-        {storage.history.length > 0 && (
-          <section className="space-y-4">
-            <div className="flex items-center justify-between">
-              <h2 className="text-lg font-bold text-muted-foreground flex items-center gap-2">
-                <Clock className="h-5 w-5" /> {t('searchHistory')}
-              </h2>
-              {!storage.user && (
-                <Button variant="ghost" size="sm" onClick={storage.clearHistory} className="text-muted-foreground h-8">
-                  <Trash2 className="h-4 w-4 mr-1" />
-                </Button>
-              )}
-            </div>
-            <div className="grid gap-2">
-              {storage.history.map((item: any) => (
-                <div 
-                  key={item.timestamp}
-                  className="flex items-center justify-between p-4 bg-white rounded-xl shadow-sm border border-primary/5 hover:border-primary/20 transition-all group cursor-pointer"
-                  onClick={() => handleSearch(item.name)}
-                >
-                  <span className="font-medium text-lg">{item.name}</span>
-                  <div className="flex items-center gap-2">
-                    <Button 
-                      variant="ghost" 
-                      size="icon" 
-                      className="h-8 w-8 text-muted-foreground hover:text-destructive opacity-0 group-hover:opacity-100 transition-opacity"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        storage.removeHistoryItem(item.timestamp, item.name);
-                      }}
-                    >
-                      <Trash2 className="h-4 w-4" />
-                    </Button>
-                    <ChevronRight className="h-5 w-5 text-primary/40" />
-                  </div>
-                </div>
-              ))}
-            </div>
-          </section>
-        )}
       </main>
 
       <footer className="mt-auto py-8 text-center text-xs text-muted-foreground border-t border-primary/5 bg-white/30">

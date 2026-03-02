@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -225,7 +226,7 @@ export function MyInfoSection({ myInfo, onUpdate, lang }: MyInfoSectionProps) {
           </div>
         </div>
 
-        {/* Auth Strip */}
+        {/* Footer Strip */}
         <div className="bg-slate-50/80 px-8 py-5 flex items-center justify-between border-t-2 border-slate-50">
           <div className="flex gap-3">
             <div className="w-10 h-1.5 bg-red-600 rounded-full" />

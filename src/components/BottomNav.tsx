@@ -1,7 +1,7 @@
 
 "use client";
 
-import { Home, UserCircle, Search, History } from "lucide-react";
+import { Home, UserCircle, Search } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 /**
@@ -10,8 +10,8 @@ import { cn } from "@/lib/utils";
  */
 export function BottomNav({ activeTab, onTabChange }: BottomNavProps) {
   return (
-    <nav className="fixed bottom-0 left-0 right-0 z-50 flex justify-center pointer-events-none">
-      <div className="w-full max-w-md bg-white border-t border-slate-100 px-8 py-3 flex justify-around items-center pointer-events-auto shadow-[0_-4px_12px_rgba(0,0,0,0.05)]">
+    <nav className="fixed bottom-0 left-0 right-0 z-50 flex justify-center pointer-events-none pb-safe">
+      <div className="w-full max-w-md bg-white/95 backdrop-blur-md border-t border-slate-100 px-8 py-4 flex justify-around items-center pointer-events-auto shadow-[0_-8px_30px_rgba(0,0,0,0.08)] rounded-t-[2.5rem]">
         <button
           onClick={() => onTabChange("home")}
           className={cn(
@@ -19,13 +19,13 @@ export function BottomNav({ activeTab, onTabChange }: BottomNavProps) {
             activeTab === "home" ? "text-primary scale-110" : "text-slate-400 hover:text-slate-600"
           )}
         >
-          <Home size={24} />
-          <span className="text-[10px] font-bold uppercase tracking-tighter">Home</span>
+          <Home size={26} />
+          <span className="text-[10px] font-black uppercase tracking-widest">Home</span>
         </button>
         
-        {/* Central Search Visual Indicator */}
-        <div className="w-12 h-12 -mt-10 bg-primary rounded-full flex items-center justify-center shadow-lg shadow-primary/30 text-white animate-in zoom-in-0 duration-500">
-           <Search size={24} />
+        {/* Central Visual Indicator for Search */}
+        <div className="w-14 h-14 -mt-14 bg-primary rounded-full flex items-center justify-center shadow-2xl shadow-primary/40 text-white border-4 border-white animate-in zoom-in-0 duration-500">
+           <Search size={28} />
         </div>
 
         <button
@@ -35,8 +35,8 @@ export function BottomNav({ activeTab, onTabChange }: BottomNavProps) {
             activeTab === "id" ? "text-primary scale-110" : "text-slate-400 hover:text-slate-600"
           )}
         >
-          <UserCircle size={24} />
-          <span className="text-[10px] font-bold uppercase tracking-tighter">My ID</span>
+          <UserCircle size={26} />
+          <span className="text-[10px] font-black uppercase tracking-widest">Passport</span>
         </button>
       </div>
     </nav>

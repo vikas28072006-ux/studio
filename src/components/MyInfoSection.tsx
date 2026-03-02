@@ -12,7 +12,7 @@ import { SupportedLanguage, uiTranslations } from "@/lib/translations";
 
 /**
  * Professional Medical ID Card Component
- * Designed to look like a physical ID card (Pan Card style) with medical detailing.
+ * Redesigned to look like a high-fidelity physical ID badge.
  */
 export function MyInfoSection({ myInfo, onUpdate, lang }: MyInfoSectionProps) {
   const [isEditing, setIsEditing] = useState(false);
@@ -125,8 +125,8 @@ export function MyInfoSection({ myInfo, onUpdate, lang }: MyInfoSectionProps) {
 
   return (
     <Card className="relative overflow-hidden border-2 border-slate-200 shadow-2xl bg-white rounded-[2.5rem] transition-all hover:shadow-primary/5">
-      {/* Visual Identity Strip */}
-      <div className="absolute top-0 left-0 w-full h-2 flex">
+      {/* Visual Identity Strip - Red, Dark Blue, Dark Green */}
+      <div className="absolute top-0 left-0 w-full h-3 flex">
         <div className="flex-1 bg-red-600" />
         <div className="flex-1 bg-blue-900" />
         <div className="flex-1 bg-emerald-800" />
@@ -144,7 +144,7 @@ export function MyInfoSection({ myInfo, onUpdate, lang }: MyInfoSectionProps) {
             </CardTitle>
             <p className="text-[10px] font-black text-emerald-800 uppercase tracking-[0.3em] mt-2 flex items-center gap-1.5">
               <ShieldAlert size={12} className="text-emerald-700" />
-              Emergency Access Ready
+              Verified Digital ID
             </p>
           </div>
         </div>
@@ -173,7 +173,7 @@ export function MyInfoSection({ myInfo, onUpdate, lang }: MyInfoSectionProps) {
               <h3 className="text-2xl font-black leading-none text-blue-900">{myInfo?.name}</h3>
               <div className="flex items-center gap-2 mt-3">
                 <span className="px-3 py-1 bg-emerald-50 text-emerald-800 rounded-lg text-[9px] font-black uppercase tracking-wider border border-emerald-100">
-                  Global ID Card
+                  Global ID Ready
                 </span>
               </div>
             </div>
@@ -183,7 +183,7 @@ export function MyInfoSection({ myInfo, onUpdate, lang }: MyInfoSectionProps) {
           {/* Core Stats Pane */}
           <div className="flex flex-col">
             <div className="grid grid-cols-2 divide-x-2 divide-slate-50 border-b-2 border-slate-50">
-              {/* Age Slot */}
+              {/* Age Slot - Dark Blue */}
               <div className="p-6 flex items-center gap-4 bg-white">
                 <div className="w-10 h-10 rounded-xl bg-blue-900 flex items-center justify-center shadow-lg shadow-blue-900/10">
                   <Calendar size={20} className="text-white" />
@@ -194,7 +194,7 @@ export function MyInfoSection({ myInfo, onUpdate, lang }: MyInfoSectionProps) {
                 </div>
               </div>
 
-              {/* Blood Group Slot */}
+              {/* Blood Group Slot - Red */}
               <div className="p-6 flex items-center gap-4 bg-white">
                 <div className="w-10 h-10 rounded-xl bg-red-600 flex items-center justify-center shadow-lg shadow-red-600/10">
                   <Droplet size={20} className="text-white fill-white/20" />
@@ -206,7 +206,7 @@ export function MyInfoSection({ myInfo, onUpdate, lang }: MyInfoSectionProps) {
               </div>
             </div>
 
-            {/* Contacts Pane */}
+            {/* Contacts Pane - Emerald Green */}
             <div className="p-6 bg-white flex flex-col gap-4">
               <div className="flex items-center gap-4">
                 <div className="w-10 h-10 rounded-xl bg-emerald-800 flex items-center justify-center shadow-lg shadow-emerald-800/10">

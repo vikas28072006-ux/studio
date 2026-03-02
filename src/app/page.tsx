@@ -36,15 +36,15 @@ export default function PillIDMobileApp() {
   };
 
   return (
-    <div className="flex-1 flex flex-col bg-slate-50 relative overflow-hidden min-h-screen">
-      {/* Background Animated Graphics */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden opacity-20">
+    <div className="flex-1 flex flex-col bg-slate-50 relative overflow-hidden min-h-screen font-sans">
+      {/* Background Animated Graphics - Moving Medical Objects */}
+      <div className="absolute inset-0 pointer-events-none overflow-hidden opacity-20 z-0">
         <Pill className="absolute top-[10%] left-[5%] h-32 w-32 text-primary animate-float-slow" />
         <FlaskConical className="absolute top-[40%] right-[8%] h-48 w-48 text-secondary animate-float-medium" />
         <Droplet className="absolute bottom-[20%] left-[15%] h-24 w-24 text-primary animate-float-medium rotate-90" />
       </div>
 
-      <main className="flex-1 flex flex-col relative z-10 pb-20">
+      <main className="flex-1 flex flex-col relative z-10 pb-24">
         {activeTab === "home" ? (
           <div className="flex-1 flex flex-col p-6 space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
             <div className="flex flex-col items-center text-center pt-12 space-y-4">

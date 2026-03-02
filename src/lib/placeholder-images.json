@@ -1,3 +1,16 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "welcome-graphic",
+      "description": "Professional medical graphic with pills and medicines",
+      "imageUrl": "https://images.unsplash.com/photo-1641561421178-db8542057811?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxwaWxscyUyMG1lZGljaW5lcyUyMHN5cnVwc3xlbnwwfHx8fDE3NzI0NTUwNzJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "pills medicines syrups"
+    },
+    {
+      "id": "pill-logo",
+      "description": "Pill capsule logo",
+      "imageUrl": "https://images.unsplash.com/photo-1549477752-31cd7327aed0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxtZWRpY2FsJTIwcGlsbCUyMGNhcHN1bGV8ZW58MHx8fHwxNzcyNDU1MDcyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "medical pill capsule"
+    }
+  ]
 }

@@ -5,9 +5,10 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { User, Phone, Droplet, Calendar, Plus, Edit2, Trash2, X } from "lucide-react";
+import { User, Phone, Droplet, Calendar, Plus, Edit2, Trash2, X, ShieldAlert, Heart, Activity } from "lucide-react";
 import { MyInfo } from "@/hooks/use-pill-storage";
 import { SupportedLanguage, uiTranslations } from "@/lib/translations";
+import { cn } from "@/lib/utils";
 
 interface MyInfoSectionProps {
   myInfo: MyInfo | null;
@@ -33,62 +34,77 @@ export function MyInfoSection({ myInfo, onUpdate, lang }: MyInfoSectionProps) {
     return (
       <Button 
         variant="outline" 
-        className="w-full h-24 border-dashed border-2 flex flex-col gap-2 text-muted-foreground hover:text-primary hover:border-primary transition-all rounded-xl"
+        className="w-full h-32 border-dashed border-2 flex flex-col gap-3 text-muted-foreground hover:text-primary hover:border-primary transition-all rounded-2xl bg-white/50 backdrop-blur-sm"
         onClick={() => setIsEditing(true)}
       >
-        <Plus className="h-6 w-6" />
-        <span>{t('createMyInfo')}</span>
+        <div className="bg-primary/10 p-3 rounded-full">
+          <Plus className="h-6 w-6 text-primary" />
+        </div>
+        <span className="font-semibold">{t('createMyInfo')}</span>
       </Button>
     );
   }
 
   if (isEditing) {
     return (
-      <Card className="shadow-md border-primary/20">
-        <CardHeader className="flex flex-row items-center justify-between pb-2">
-          <CardTitle className="text-lg font-bold text-primary">{t('emergencyDetails')}</CardTitle>
-          <Button variant="ghost" size="icon" onClick={() => setIsEditing(false)}>
+      <Card className="shadow-xl border-primary/20 animate-in fade-in zoom-in-95 duration-300">
+        <CardHeader className="flex flex-row items-center justify-between pb-4 border-b bg-muted/30">
+          <div className="flex items-center gap-2">
+            <ShieldAlert className="h-5 w-5 text-primary" />
+            <CardTitle className="text-lg font-bold text-primary">{t('emergencyDetails')}</CardTitle>
+          </div>
+          <Button variant="ghost" size="icon" onClick={() => setIsEditing(false)} className="rounded-full">
             <X className="h-4 w-4" />
           </Button>
         </CardHeader>
-        <CardContent className="space-y-4">
-          <div className="grid grid-cols-2 gap-4">
-            <div className="space-y-1">
-              <Label>{t('name')}</Label>
+        <CardContent className="space-y-4 pt-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="space-y-1.5">
+              <Label className="text-xs font-bold uppercase text-muted-foreground ml-1">{t('name')}</Label>
               <Input 
                 value={formData.name} 
                 onChange={(e) => setFormData({ ...formData, name: e.target.value })} 
+                className="rounded-xl border-primary/10 focus:ring-primary"
+                placeholder="Full Name"
               />
             </div>
-            <div className="space-y-1">
-              <Label>{t('age')}</Label>
+            <div className="space-y-1.5">
+              <Label className="text-xs font-bold uppercase text-muted-foreground ml-1">{t('age')}</Label>
               <Input 
                 value={formData.age} 
                 onChange={(e) => setFormData({ ...formData, age: e.target.value })} 
                 type="number"
+                className="rounded-xl border-primary/10"
+                placeholder="Age"
               />
             </div>
-            <div className="space-y-1">
-              <Label>{t('bloodGroup')}</Label>
+            <div className="space-y-1.5">
+              <Label className="text-xs font-bold uppercase text-muted-foreground ml-1">{t('bloodGroup')}</Label>
               <Input 
                 value={formData.bloodGroup} 
                 onChange={(e) => setFormData({ ...formData, bloodGroup: e.target.value })} 
+                className="rounded-xl border-primary/10"
+                placeholder="e.g. O+"
               />
             </div>
-            <div className="space-y-1">
-              <Label>{t('familyNumber')}</Label>
+            <div className="space-y-1.5">
+              <Label className="text-xs font-bold uppercase text-muted-foreground ml-1">{t('familyNumber')}</Label>
               <Input 
                 value={formData.familyNumber} 
                 onChange={(e) => setFormData({ ...formData, familyNumber: e.target.value })} 
                 type="tel"
+                className="rounded-xl border-primary/10"
+                placeholder="Emergency Contact"
               />
             </div>
           </div>
-          <div className="flex gap-2 pt-2">
-            <Button className="flex-1" onClick={handleSave}>{t('save')}</Button>
+          <div className="flex gap-3 pt-4">
+            <Button className="flex-1 rounded-xl h-12 text-base font-bold shadow-lg shadow-primary/20" onClick={handleSave}>
+              {t('save')}
+            </Button>
             {myInfo && (
-              <Button variant="destructive" onClick={() => { onUpdate(null); setIsEditing(false); }}>
-                <Trash2 className="h-4 w-4 mr-2" /> {t('remove')}
+              <Button variant="outline" className="rounded-xl border-destructive/20 text-destructive hover:bg-destructive/5" onClick={() => { onUpdate(null); setIsEditing(false); }}>
+                <Trash2 className="h-4 w-4" />
               </Button>
             )}
           </div>
@@ -98,54 +114,95 @@ export function MyInfoSection({ myInfo, onUpdate, lang }: MyInfoSectionProps) {
   }
 
   return (
-    <Card className="bg-primary/5 border-primary/20 shadow-sm relative overflow-hidden group">
-      <div className="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full -translate-y-1/2 translate-x-1/2" />
-      <CardHeader className="flex flex-row items-center justify-between pb-2 relative z-10">
-        <CardTitle className="text-lg font-bold text-primary flex items-center gap-2">
-          <User className="h-5 w-5" /> {t('myInfoCard')}
-        </CardTitle>
-        <div className="flex gap-1">
-          <Button variant="ghost" size="icon" className="h-8 w-8 text-primary" onClick={() => setIsEditing(true)}>
-            <Edit2 className="h-4 w-4" />
-          </Button>
+    <Card className="relative overflow-hidden border-none shadow-2xl bg-gradient-to-br from-primary to-primary/80 text-white rounded-3xl group">
+      {/* Design Elements */}
+      <div className="absolute top-0 right-0 p-6 opacity-10">
+        <Activity size={120} className="text-white" />
+      </div>
+      <div className="absolute -bottom-6 -left-6 w-32 h-32 bg-white/10 rounded-full blur-2xl" />
+      <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-white/40 to-transparent" />
+
+      <CardHeader className="flex flex-row items-center justify-between pb-4 relative z-10 border-b border-white/10">
+        <div className="flex items-center gap-3">
+          <div className="bg-white/20 p-2.5 rounded-2xl backdrop-blur-md">
+            <Heart className="h-6 w-6 fill-white text-white" />
+          </div>
+          <div>
+            <CardTitle className="text-lg font-black tracking-tight uppercase leading-none">
+              Emergency ID
+            </CardTitle>
+            <p className="text-[10px] font-bold text-white/70 uppercase tracking-[0.2em] mt-1">
+              Medical Information
+            </p>
+          </div>
         </div>
+        <Button 
+          variant="ghost" 
+          size="icon" 
+          className="h-10 w-10 rounded-2xl bg-white/10 hover:bg-white/20 text-white border border-white/10" 
+          onClick={() => setIsEditing(true)}
+        >
+          <Edit2 className="h-4 w-4" />
+        </Button>
       </CardHeader>
-      <CardContent className="grid grid-cols-2 gap-y-4 relative z-10">
-        <div className="flex items-center gap-3">
-          <div className="p-2 bg-white rounded-lg shadow-sm">
-            <User className="h-4 w-4 text-primary" />
+
+      <CardContent className="p-0 relative z-10">
+        <div className="grid grid-cols-1 md:grid-cols-2">
+          {/* Identity Section */}
+          <div className="p-6 border-b md:border-b-0 md:border-r border-white/10 flex items-start gap-4">
+            <div className="relative group">
+              <div className="w-16 h-16 rounded-2xl bg-white/20 flex items-center justify-center border-2 border-white/30 overflow-hidden backdrop-blur-md">
+                <User size={32} className="text-white" />
+              </div>
+              <div className="absolute -bottom-1 -right-1 bg-green-400 w-4 h-4 rounded-full border-2 border-primary" />
+            </div>
+            <div className="space-y-0.5">
+              <p className="text-[10px] font-bold text-white/60 uppercase tracking-widest">{t('name')}</p>
+              <h3 className="text-xl font-bold truncate max-w-[140px]">{myInfo?.name}</h3>
+              <div className="flex items-center gap-1.5 mt-1">
+                <span className="px-2 py-0.5 bg-white/20 rounded-md text-[10px] font-bold uppercase tracking-wider">
+                  Verified Patient
+                </span>
+              </div>
+            </div>
           </div>
-          <div>
-            <p className="text-[10px] text-muted-foreground uppercase font-bold tracking-wider">{t('name')}</p>
-            <p className="font-semibold text-sm">{myInfo?.name}</p>
+
+          {/* Details Grid */}
+          <div className="grid grid-cols-3 md:grid-cols-1 divide-x md:divide-x-0 md:divide-y divide-white/10">
+            <div className="p-4 md:px-6 md:py-3 flex md:items-center gap-3 justify-center md:justify-start flex-col md:flex-row">
+              <Calendar size={14} className="text-white/60" />
+              <div className="text-center md:text-left">
+                <p className="text-[9px] font-bold text-white/50 uppercase tracking-tighter">{t('age')}</p>
+                <p className="font-bold text-sm">{myInfo?.age}</p>
+              </div>
+            </div>
+            <div className="p-4 md:px-6 md:py-3 flex md:items-center gap-3 justify-center md:justify-start flex-col md:flex-row bg-white/5">
+              <Droplet size={14} className="text-red-300" />
+              <div className="text-center md:text-left">
+                <p className="text-[9px] font-bold text-white/50 uppercase tracking-tighter">{t('bloodGroup')}</p>
+                <p className="font-bold text-sm">{myInfo?.bloodGroup}</p>
+              </div>
+            </div>
+            <div className="p-4 md:px-6 md:py-3 flex md:items-center gap-3 justify-center md:justify-start flex-col md:flex-row">
+              <Phone size={14} className="text-white/60" />
+              <div className="text-center md:text-left">
+                <p className="text-[9px] font-bold text-white/50 uppercase tracking-tighter">ICE Contact</p>
+                <p className="font-bold text-sm">{myInfo?.familyNumber}</p>
+              </div>
+            </div>
           </div>
         </div>
-        <div className="flex items-center gap-3">
-          <div className="p-2 bg-white rounded-lg shadow-sm">
-            <Calendar className="h-4 w-4 text-primary" />
+
+        {/* Footer Bar */}
+        <div className="bg-black/20 px-6 py-2 flex items-center justify-between">
+          <div className="flex gap-1">
+            {[1,2,3,4,5,6,7].map(i => (
+              <div key={i} className="w-1 h-3 bg-white/20 rounded-full" />
+            ))}
           </div>
-          <div>
-            <p className="text-[10px] text-muted-foreground uppercase font-bold tracking-wider">{t('age')}</p>
-            <p className="font-semibold text-sm">{myInfo?.age}</p>
-          </div>
-        </div>
-        <div className="flex items-center gap-3">
-          <div className="p-2 bg-white rounded-lg shadow-sm">
-            <Droplet className="h-4 w-4 text-primary" />
-          </div>
-          <div>
-            <p className="text-[10px] text-muted-foreground uppercase font-bold tracking-wider">{t('bloodGroup')}</p>
-            <p className="font-semibold text-sm">{myInfo?.bloodGroup}</p>
-          </div>
-        </div>
-        <div className="flex items-center gap-3">
-          <div className="p-2 bg-white rounded-lg shadow-sm">
-            <Phone className="h-4 w-4 text-primary" />
-          </div>
-          <div>
-            <p className="text-[10px] text-muted-foreground uppercase font-bold tracking-wider">{t('familyNumber')}</p>
-            <p className="font-semibold text-sm">{myInfo?.familyNumber}</p>
-          </div>
+          <p className="text-[9px] font-bold tracking-[0.3em] uppercase text-white/40">
+            Digital Health Passport
+          </p>
         </div>
       </CardContent>
     </Card>

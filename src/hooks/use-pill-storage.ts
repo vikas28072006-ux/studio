@@ -8,6 +8,7 @@ export interface MyInfo {
   age: string;
   bloodGroup: string;
   familyNumber: string;
+  secondaryNumber?: string;
 }
 
 export interface SearchHistoryItem {

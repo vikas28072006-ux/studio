@@ -1,6 +1,7 @@
 'use server';
 /**
  * @fileOverview This file contains the Genkit flow for generating clear, concise, and accurate medicine explanations.
+ * It now supports direct generation in multiple languages to ensure high-quality localized content.
  *
  * - getMedicineExplanation - A function that handles the generation of medicine explanations.
  * - AiGeneratedMedicineExplanationInput - The input type for the getMedicineExplanation function.
@@ -12,6 +13,7 @@ import {z} from 'genkit';
 
 const AiGeneratedMedicineExplanationInputSchema = z.object({
   medicineName: z.string().describe('The name of the pill or syrup.'),
+  language: z.string().optional().default('en').describe('The language to provide the explanation in (e.g., "en", "Hindi", "Telugu").'),
 });
 export type AiGeneratedMedicineExplanationInput = z.infer<
   typeof AiGeneratedMedicineExplanationInputSchema
@@ -20,21 +22,21 @@ export type AiGeneratedMedicineExplanationInput = z.infer<
 const AiGeneratedMedicineExplanationOutputSchema = z.object({
   nameOfPill: z
     .string()
-    .describe('The exact name of the medicine, as provided by the user.'),
+    .describe('The exact name of the medicine.'),
   whyTakenCause: z
     .string()
     .describe(
-      'A clear and concise explanation of why the medicine is taken, its primary purpose, or the condition it treats. Avoid medical jargon.'
+      'A clear and concise explanation of why the medicine is taken, its primary purpose, or the condition it treats. Translate this into the requested language.'
     ),
   dosage: z
     .string()
     .describe(
-      'The recommended dosage for adults, including quantity and frequency. If information is unavailable or highly variable, state "Consult a doctor for dosage information.".'
+      'The recommended dosage for adults. Translate this into the requested language.'
     ),
   prescribedTime: z
     .string()
     .describe(
-      'The typical time or circumstances when the medicine is prescribed to be taken (e.g., "Morning", "After food", "Before bed", "As needed"). If information is unavailable or highly variable, state "Consult a doctor for timing information.".'
+      'The typical time or circumstances when the medicine is taken. Translate this into the requested language.'
     ),
 });
 export type AiGeneratedMedicineExplanationOutput = z.infer<
@@ -51,15 +53,15 @@ const medicineExplanationPrompt = ai.definePrompt({
   name: 'medicineExplanationPrompt',
   input: {schema: AiGeneratedMedicineExplanationInputSchema},
   output: {schema: AiGeneratedMedicineExplanationOutputSchema},
-  prompt: `You are an expert medical information assistant. Your goal is to provide clear, concise, and accurate explanations for medicines, avoiding medical jargon so that a layperson can easily understand.
+  prompt: `You are an expert medical information assistant. Your goal is to provide clear, concise, and accurate explanations for medicines in the requested language.
 
-Based on the provided medicine name, provide the following details:
-1.  **Name of the Pill:** Confirm the exact name of the medicine.
-2.  **Why it is Taken / Cause:** Explain the primary purpose of the medicine, what condition it treats, or why it is prescribed. Keep it simple and easy to understand.
-3.  **How Much Dosage is to be Taken:** Provide the typical adult dosage, including quantity and frequency. If specific dosage information is highly variable or requires a doctor's consultation, clearly state "Consult a doctor for dosage information."
-4.  **At What Time it is Prescribed:** Indicate the general timing for taking the medicine (e.g., "Morning", "After food", "Before bed", "As needed"). If specific timing information is highly variable or requires a doctor's consultation, clearly state "Consult a doctor for timing information."
+Language for response: {{{language}}}
 
-Ensure the information is accurate and trustworthy. If you cannot find reliable information for a specific medicine, indicate that in the 'whyTakenCause' field (e.g., "Information for this medicine is not readily available. Please consult a healthcare professional.").
+Based on the provided medicine name, provide the following details IN THE REQUESTED LANGUAGE:
+1.  **Name of the Pill:** The exact name of the medicine.
+2.  **Why it is Taken / Cause:** Explain the primary purpose of the medicine. Keep it simple and easy to understand for a layperson.
+3.  **How Much Dosage is to be Taken:** Provide the typical adult dosage. If information is unavailable, state "Consult a doctor".
+4.  **At What Time it is Prescribed:** Indicate the general timing (e.g., "Morning", "After food").
 
 Medicine Name: {{{medicineName}}}`,
 });

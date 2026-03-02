@@ -3,8 +3,7 @@
 import { useEffect, useState, Suspense } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import { getMedicineExplanation, AiGeneratedMedicineExplanationOutput } from "@/ai/flows/ai-generated-medicine-explanations";
-import { translateContent } from "@/ai/flows/dynamic-multi-language-translation";
-import { SupportedLanguage, uiTranslations } from "@/lib/translations";
+import { SupportedLanguage, uiTranslations, languages } from "@/lib/translations";
 import { Button } from "@/components/ui/button";
 import { ChevronLeft, Pill, Activity, Ruler, Clock, Loader2, AlertCircle, Bookmark, BookmarkCheck } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
@@ -22,7 +21,6 @@ function ResultContent() {
   const storage = usePillStorage();
   const [isLoading, setIsLoading] = useState(true);
   const [data, setData] = useState<AiGeneratedMedicineExplanationOutput | null>(null);
-  const [translatedData, setTranslatedData] = useState<any>(null);
 
   const t = (key: string) => uiTranslations[key][urlLang] || uiTranslations[key]['en'];
 
@@ -31,35 +29,22 @@ function ResultContent() {
       if (!query) return;
       setIsLoading(true);
       try {
-        const rawInfo = await getMedicineExplanation({ medicineName: query });
-        setData(rawInfo);
-
-        if (urlLang !== "en") {
-          // Using unique delimiters to prevent split issues with translated punctuation
-          const combinedText = `NAME_START${rawInfo.nameOfPill}NAME_END\nCAUSE_START${rawInfo.whyTakenCause}CAUSE_END\nDOSAGE_START${rawInfo.dosage}DOSAGE_END\nTIME_START${rawInfo.prescribedTime}TIME_END`;
-          
-          const translated = await translateContent({ 
-            textToTranslate: combinedText, 
-            targetLanguage: urlLang 
-          });
-          
-          const extract = (start: string, end: string, fallback: string) => {
-            const regex = new RegExp(`${start}(.*?)${end}`, 's');
-            const match = translated.translatedText.match(regex);
-            return match ? match[1].trim() : fallback;
-          };
-
-          setTranslatedData({
-            name: extract('NAME_START', 'NAME_END', rawInfo.nameOfPill),
-            cause: extract('CAUSE_START', 'CAUSE_END', rawInfo.whyTakenCause),
-            dosage: extract('DOSAGE_START', 'DOSAGE_END', rawInfo.dosage),
-            time: extract('TIME_START', 'TIME_END', rawInfo.prescribedTime),
-          });
-        } else {
-          setTranslatedData(null);
-        }
+        // Get the full language name for the AI prompt
+        const langName = languages.find(l => l.code === urlLang)?.name || "English";
+        
+        const result = await getMedicineExplanation({ 
+          medicineName: query,
+          language: langName
+        });
+        
+        setData(result);
       } catch (error) {
         console.error("Failed to fetch info", error);
+        toast({
+          variant: "destructive",
+          title: "Error",
+          description: "Could not retrieve medicine information. Please try again."
+        });
       } finally {
         setIsLoading(false);
       }
@@ -102,13 +87,6 @@ function ResultContent() {
     );
   }
 
-  const display = translatedData || {
-    name: data?.nameOfPill,
-    cause: data?.whyTakenCause,
-    dosage: data?.dosage,
-    time: data?.prescribedTime,
-  };
-
   return (
     <div className="min-h-screen flex flex-col bg-white">
       <header className="p-4 flex items-center justify-between border-b sticky top-0 bg-white z-10">
@@ -140,24 +118,24 @@ function ResultContent() {
           <div className="bg-white p-4 rounded-2xl shadow-sm border border-primary/10">
             <Pill className="h-10 w-10 text-primary rotate-45" />
           </div>
-          <h1 className="text-3xl font-bold text-primary">{display.name}</h1>
+          <h1 className="text-3xl font-bold text-primary">{data?.nameOfPill}</h1>
         </div>
 
         <div className="grid gap-4">
           <ResultCard 
             icon={<Activity className="text-blue-500" />} 
             label={t('cause')} 
-            value={display.cause} 
+            value={data?.whyTakenCause || ""} 
           />
           <ResultCard 
             icon={<Ruler className="text-green-500" />} 
             label={t('dosage')} 
-            value={display.dosage} 
+            value={data?.dosage || ""} 
           />
           <ResultCard 
             icon={<Clock className="text-orange-500" />} 
             label={t('prescribedTime')} 
-            value={display.time} 
+            value={data?.prescribedTime || ""} 
           />
         </div>
 
